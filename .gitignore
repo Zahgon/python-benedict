@@ -130,3 +130,6 @@ test-coverage.sh
 sbom.cyclonedx.*
 licenses.csv
 licenses.md
+
+.aider*
+logs/
