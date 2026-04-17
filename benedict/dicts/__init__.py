@@ -104,19 +104,7 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         Cast a dict instance to a benedict instance
         keeping the pointer to the original dict.
         """
-        obj_type = type(self)
-        if isinstance(value, Mapping) and not isinstance(value, obj_type):
-            return obj_type(
-                value,
-                keyattr_enabled=self._keyattr_enabled,
-                keyattr_dynamic=self._keyattr_dynamic,
-                keypath_separator=self._keypath_separator,
-                check_keys=False,
-            )
-        elif isinstance(value, list):
-            for index, item in enumerate(value):
-                value[index] = self._cast(item)
-        return value
+        pass
 
     def clean(self, strings: bool = True, collections: bool = True) -> None:
         """
@@ -124,48 +112,38 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         If strings or collections (dict, list, set, tuple) flags are False,
         related empty values will not be deleted.
         """
-        _clean(self, strings=strings, collections=collections)
+        pass
 
     def clone(self) -> Self:
         """
         Creates and return a clone of the current dict instance (deep copy).
         """
-        return cast("Self", self._cast(_clone(self)))
+        pass
 
     def copy(self) -> Self:
         """
         Creates and return a copy of the current instance (shallow copy).
         """
-        obj_type = type(self)
-        obj = obj_type(
-            keyattr_enabled=self._keyattr_enabled,
-            keyattr_dynamic=self._keyattr_dynamic,
-            keypath_separator=self._keypath_separator,
-        )
-        for key, value in self.items():
-            obj[key] = value
-        if self._frozen:
-            obj.freeze()
-        return obj
+        pass
 
     def deepcopy(self) -> Self:
         """
         Alias of 'clone' method.
         """
-        return self.clone()
+        pass
 
     def deepupdate(self, other: Mapping[str, _V], *args: Any) -> None:
         """
         Alias of 'merge' method.
         """
-        self.merge(other, *args)
+        pass
 
     def dump(self, data: Any = None) -> str:
         """
         Return a readable string representation of any dict/list.
         This method can be used both as static method or instance method.
         """
-        return _dump(data or self)
+        pass
 
     def filter(self, predicate: Callable[[_KPT, _V], bool], deep: bool = False) -> Self:
         """
@@ -173,45 +151,38 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         Predicate function receives key, value arguments and should return a bool value.
         If deep is True, the predicate is applied recursively to nested dicts.
         """
-        return cast("Self", _filter(self, predicate, deep=deep))
+        pass
 
     def find(self, keys: Iterable[str], default: _V | None = None) -> _V | None:
         """
         Return the first match searching for the given keys.
         If no result found, default value is returned.
         """
-        return _find(self, keys, default)  # type: ignore[misc]
+        pass
 
     def flatten(self, separator: str = "_") -> Self:
         """
         Return a new flattened dict using the given separator
         to join nested dict keys to flatten keypaths.
         """
-        if separator == self._keypath_separator:
-            raise ValueError(
-                f"Invalid flatten separator: {separator!r}, "
-                "flatten separator must be different from keypath separator."
-            )
-        return cast("Self", _flatten(self, separator))
+        pass
 
     def get(self, key: _KPT, default: _V | None = None) -> Any:  # type: ignore[override]
-        return self._cast(super().get(key, default))
+        pass
 
     def get_dict(self, key: _K, default: Any = None) -> Any:
-        return self._cast(super().get_dict(key, default))
+        pass
 
     def get_list_item(
         self, key: _K, index: int = 0, default: Any = None, separator: str = ","
     ) -> Any:
-        return self._cast(super().get_list_item(key, index, default, separator))
+        pass
 
     def groupby(self, key: _KPT, by_key: _KPT) -> Self:
         """
         Group a list of dicts at key by the value of the given by_key and return a new dict.
         """
-        result = _groupby(self[key], by_key)
-        keypath_util.check_keys(result, self._keypath_separator)
-        return cast("Self", self._cast(result))
+        pass
 
     def invert(self, flat: bool = False) -> Self:
         """
@@ -219,34 +190,31 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         Since multiple keys could have the same value, each value will be a list of keys.
         If flat is True each value will be a single value (use this only if values are unique).
         """
-        return cast("Self", _invert(self, flat))
+        pass
 
     def items(self) -> Iterator[tuple[_KPT, Any]]:  # type: ignore[override]
-        for key, value in super().items():
-            yield (key, self._cast(value))  # type: ignore[misc]
+        pass
 
     def items_sorted_by_keys(self, reverse: bool = False) -> list[tuple[Any, Any]]:
         """
         Return items (key/value list) sorted by keys.
         If reverse is True, the list will be reversed.
         """
-        return _items_sorted_by_keys(self, reverse=reverse)
+        pass
 
     def items_sorted_by_values(self, reverse: bool = False) -> list[tuple[Any, Any]]:
         """
         Return items (key/value list) sorted by values.
         If reverse is True, the list will be reversed.
         """
-        return _items_sorted_by_values(self, reverse=reverse)
+        pass
 
     def keypaths(self, indexes: bool = False, sort: bool = True) -> list[Any]:
         """
         Return a list of all keypaths in the dict.
         If indexes is True, the output will include list values indexes.
         """
-        return _keypaths(
-            self, separator=self._keypath_separator, indexes=indexes, sort=sort
-        )
+        pass
 
     def match(self, pattern: str | re.Pattern[str], indexes: bool = True) -> list[Any]:
         """
@@ -256,7 +224,7 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         (eg. [*] can be used to match all list indexes).
         If indexes is True, the pattern will be matched also against list values.
         """
-        return _match(self, pattern, separator=self._keypath_separator, indexes=indexes)
+        pass
 
     def merge(self, other: Mapping[str, _V], *args: Any, **kwargs: Any) -> None:
         """
@@ -265,17 +233,14 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         If overwrite is False, existing values will not be overwritten.
         If concat is True, list values will be concatenated together.
         """
-        others = [other] + list(args)
-        for other in others:
-            keypath_util.check_keys(other, self._keypath_separator)
-        _merge(self, *others, **kwargs)
+        pass
 
     def move(self, key_src: _KPT, key_dest: _KPT) -> None:
         """
         Move a dict instance value item from 'key_src' to 'key_dst'.
         If key_dst exists, its value will be overwritten.
         """
-        _move(self, key_src, key_dest)  # type: ignore[misc]
+        pass
 
     def nest(
         self,
@@ -288,10 +253,10 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         Nest a list of dicts at the given key and return a new nested list
         using the specified keys to establish the correct items hierarchy.
         """
-        return _nest(self[key], id_key, parent_id_key, children_key)
+        pass
 
     def pop(self, key: _KPT, *args: Any) -> _V:  # type: ignore[override]
-        return cast("_V", self._cast(super().pop(key, *args)))
+        pass
 
     def remove(self, keys: Iterable[_KPT], *args: Any, deep: bool = False) -> None:
         """
@@ -299,10 +264,10 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         It is possible to pass a single key or more keys (as list or *args).
         If deep is True, the keys are removed at every nesting level.
         """
-        _remove(self, keys, *args, deep=deep)
+        pass
 
     def setdefault(self, key: _KPT, default: _V | None = None) -> _V:  # type: ignore[override]
-        return cast("_V", self._cast(super().setdefault(key, default)))
+        pass
 
     def rename(self, key: _KPT, key_new: _KPT, deep: bool = False) -> None:
         """
@@ -310,7 +275,7 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         If key_new exists, a KeyError will be raised.
         If deep is True, the key is renamed at every nesting level.
         """
-        _rename(self, key, key_new, deep=deep)  # type: ignore[misc]
+        pass
 
     def search(
         self,
@@ -323,50 +288,49 @@ class benedict(KeyattrDict[_K, _V], KeypathDict[_V], IODict[_K, _V], ParseDict[_
         """
         Search and return a list of items (dict, key, value, ) matching the given query.
         """
-        return _search(self, query, in_keys, in_values, exact, case_sensitive)
+        pass
 
     def standardize(self) -> None:
         """
         Standardize all dict keys (e.g. 'Location Latitude' -> 'location_latitude').
         """
-        _standardize(self)
+        pass
 
     def subset(self, keys: Sequence[_KPT], *args: Any) -> Self:
         """
         Return a new dict subset for the given keys.
         It is possible to pass a single key or multiple keys (as list or *args).
         """
-        return cast("Self", _subset(self, keys, *args))
+        pass
 
     def swap(self, key1: _KPT, key2: _KPT) -> None:
         """
         Swap items values at the given keys.
         """
-        _swap(self, key1, key2)  # type: ignore[misc]
+        pass
 
     def traverse(self, callback: TraverseCallback[_K, _V]) -> None:
         """
         Traverse the current dict instance (including nested dicts),
         and pass each item (dict, key, value) to the callback function.
         """
-        _traverse(self, callback)
+        pass
 
     def unflatten(self, separator: str = "_") -> Self:
         """
         Return a new unflattened dict using the given separator
         to split dict keys to nested keypaths.
         """
-        return cast("Self", _unflatten(self, separator))
+        pass
 
     def unique(self) -> None:
         """
         Remove duplicated values from the current dict instance.
         """
-        _unique(self)
+        pass
 
     def values(self) -> Iterator[Any]:  # type: ignore[override]
-        for value in super().values():
-            yield self._cast(value)
+        pass
 
 
 # fix benedict json dumps support - #57 #59 #61

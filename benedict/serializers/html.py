@@ -27,13 +27,7 @@ class HTMLSerializer(AbstractSerializer[str, dict[str, Any]]):
         )
 
     def decode(self, s: str, **kwargs: Any) -> dict[str, Any]:
-        require_html(installed=html_installed)
-        html_content = s
-        soup = BeautifulSoup(html_content, "html.parser")
-        xml_content = soup.prettify()
-        xml_serializer = XMLSerializer()
-        data = xml_serializer.decode(xml_content)
-        return data
+        pass
 
     def encode(self, d: dict[str, Any], **kwargs: Any) -> NoReturn:
         raise NotImplementedError

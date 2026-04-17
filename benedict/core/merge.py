@@ -13,8 +13,7 @@ def _merge_dict(
     overwrite: bool = True,
     concat: bool = False,
 ) -> None:
-    for key, value in other.items():
-        _merge_item(d, key, value, overwrite=overwrite, concat=concat)
+    pass
 
 
 def _merge_item(
@@ -24,24 +23,10 @@ def _merge_item(
     overwrite: bool = True,
     concat: bool = False,
 ) -> None:
-    if key in d:
-        item = d.get(key)
-        if type_util.is_dict(item) and type_util.is_dict(value):
-            _merge_dict(item, value, overwrite=overwrite, concat=concat)
-        elif concat and type_util.is_list(item) and type_util.is_list(value):
-            item += value  # type: ignore[assignment]
-        elif overwrite:
-            d[key] = value
-    else:
-        d[key] = value
+    pass
 
 
 def merge(
     d: MutableMapping[_K, _V], other: Mapping[_K, _V], *args: Any, **kwargs: Any
 ) -> Any:
-    overwrite = kwargs.get("overwrite", True)
-    concat = kwargs.get("concat", False)
-    others = [other] + list(args)
-    for other in others:
-        _merge_dict(d, other, overwrite=overwrite, concat=concat)
-    return d
+    pass

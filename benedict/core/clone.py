@@ -12,7 +12,4 @@ def clone(
     empty: bool = False,
     memo: dict[int, Any] | None = None,
 ) -> _T:
-    d = copy.deepcopy(obj, memo)
-    if empty and isinstance(d, MutableMapping):
-        d.clear()
-    return d
+    pass

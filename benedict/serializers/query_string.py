@@ -30,18 +30,10 @@ class QueryStringSerializer(
     def decode(  # type: ignore[override]
         self, s: str, flat: bool = True
     ) -> dict[str, str] | dict[str, list[str]]:
-        qs_re = r"(?:([\w\-\%\+\.\|]+\=[\w\-\%\+\.\|]*)+(?:[\&]{1})?)+"
-        qs_pattern = re.compile(qs_re)
-        if qs_pattern.match(s):
-            data = parse_qs(s)
-            if flat:
-                return {key: value[0] for key, value in data.items()}
-            return data
-        raise ValueError(f"Invalid query string: {s}")
+        pass
 
     @override
     def encode(
         self, d: Mapping[str, str] | Mapping[str, list[str]], **kwargs: Any
     ) -> str:
-        data = urlencode(d, **kwargs)
-        return data
+        pass

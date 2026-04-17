@@ -22,19 +22,19 @@ class KeyattrDict(BaseDict[_K, _V]):
 
     @property
     def keyattr_enabled(self) -> bool | None:
-        return self._keyattr_enabled
+        pass
 
     @keyattr_enabled.setter
     def keyattr_enabled(self, value: bool) -> None:
-        self._keyattr_enabled = value
+        pass
 
     @property
     def keyattr_dynamic(self) -> bool | None:
-        return self._keyattr_dynamic
+        pass
 
     @keyattr_dynamic.setter
     def keyattr_dynamic(self, value: bool) -> None:
-        self._keyattr_dynamic = value
+        pass
 
     def __getattr__(self, attr: _K | str) -> Any:
         attr_message = f"{self.__class__.__name__!r} object has no attribute {attr!r}"
@@ -82,7 +82,7 @@ class KeyattrDict(BaseDict[_K, _V]):
 
     def _ipython_key_completions_(self) -> list[Any]:
         # Used by IPython/Jupyter for subscript tab-completion: obj["<TAB>"]
-        return list(self.keys())
+        pass
 
     def __setstate__(self, state: Mapping[str, Any]) -> None:
         super().__setstate__(state)

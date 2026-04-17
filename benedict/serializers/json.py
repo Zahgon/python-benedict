@@ -27,19 +27,10 @@ class JSONSerializer(AbstractSerializer[str, Any]):
         )
 
     def decode(self, s: str, **kwargs: Any) -> Any:
-        data = json.loads(s, **kwargs)
-        return data
+        pass
 
     def encode(self, d: Any, **kwargs: Any) -> str:
-        kwargs.setdefault("default", self._encode_default)
-        data = json.dumps(d, **kwargs)
-        return data
+        pass
 
     def _encode_default(self, obj: Any) -> list[Any] | str:
-        if type_util.is_set(obj):
-            return list(obj)
-        elif type_util.is_datetime(obj):
-            return obj.isoformat()
-        elif type_util.is_decimal(obj):
-            return str(obj)
-        return str(obj)
+        pass

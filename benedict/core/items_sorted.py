@@ -10,16 +10,16 @@ def _items_sorted_by_item_at_index(
     index: int,
     reverse: bool,
 ) -> list[tuple[SupportsRichComparisonT, SupportsRichComparisonT]]:
-    return sorted(d.items(), key=lambda item: item[index], reverse=reverse)
+    pass
 
 
 def items_sorted_by_keys(
     d: Mapping[SupportsRichComparisonT, SupportsRichComparisonT], reverse: bool = False
 ) -> list[tuple[SupportsRichComparisonT, SupportsRichComparisonT]]:
-    return _items_sorted_by_item_at_index(d, 0, reverse)
+    pass
 
 
 def items_sorted_by_values(
     d: Mapping[SupportsRichComparisonT, SupportsRichComparisonT], reverse: bool = False
 ) -> list[tuple[SupportsRichComparisonT, SupportsRichComparisonT]]:
-    return _items_sorted_by_item_at_index(d, 1, reverse)
+    pass

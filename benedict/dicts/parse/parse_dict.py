@@ -36,28 +36,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key, or keypath core method.
         If choices and value is in choices return value otherwise default.
         """
-
-        # Get raw value from self.
-        value = self.get(key, None)
-        # If value is None return default value.
-        if value is None:
-            return default
-
-        # If not of the desired type, try to parse it using parser_func.
-        value = parser_func(value, **(parserstrwargs or {}))
-        # If value is None after parsing return default value.
-        if value is None:
-            return default
-
-        # If choices and value in choices return value otherwise default.
-        if (
-            type_util.is_list_or_tuple(choices)
-            and len(choices)
-            and value not in choices
-        ):
-            return default
-
-        return value
+        pass
 
     def _get_values_list(
         self,
@@ -71,19 +50,14 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of bool values.
         If separator is specified and value is a string it will be splitted.
         """
-        if key not in self:
-            return default or []
-        values_list = self.get_list(key, [], separator)
-        return [parser_func(value, **(parserstrwargs or {})) for value in values_list]
+        pass
 
     def get_bool(self, key: _K, default: bool = False) -> bool:
         """
         Get value by key or keypath trying to return it as bool.
         Values like `1`, `true`, `yes`, `on` will be returned as `True`.
         """
-        return cast(
-            "bool", self._get_value(key, default, [True, False], parse_util.parse_bool)
-        )
+        pass
 
     def get_bool_list(
         self, key: _K, default: list[bool] | None = None, separator: str = ","
@@ -92,7 +66,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of bool values.
         If separator is specified and value is a string it will be splitted.
         """
-        return self._get_values_list(key, default, separator, parse_util.parse_bool)
+        pass
 
     def get_date(
         self,
@@ -106,12 +80,7 @@ class ParseDict(BaseDict[_K, _V]):
         If format is not specified it will be autodetected.
         If choices and value is in choices return value otherwise default.
         """
-        return cast(
-            "date | None",
-            self._get_value(
-                key, default, choices, parse_util.parse_date, {"format": format}
-            ),
-        )
+        pass
 
     def get_date_list(
         self,
@@ -124,12 +93,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of date values.
         If separator is specified and value is a string it will be splitted.
         """
-        return cast(
-            "list[date]",
-            self._get_values_list(
-                key, default, separator, parse_util.parse_date, {"format": format}
-            ),
-        )
+        pass
 
     def get_datetime(
         self,
@@ -143,12 +107,7 @@ class ParseDict(BaseDict[_K, _V]):
         If format is not specified it will be autodetected.
         If choices and value is in choices return value otherwise default.
         """
-        return cast(
-            "datetime | None",
-            self._get_value(
-                key, default, choices, parse_util.parse_datetime, {"format": format}
-            ),
-        )
+        pass
 
     def get_datetime_list(
         self,
@@ -161,9 +120,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of datetime values.
         If separator is specified and value is a string it will be splitted.
         """
-        return self._get_values_list(
-            key, default, separator, parse_util.parse_datetime, {"format": format}
-        )
+        pass
 
     def get_decimal(
         self,
@@ -175,10 +132,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as Decimal.
         If choices and value is in choices return value otherwise default.
         """
-        return cast(
-            "Decimal",
-            self._get_value(key, default, choices, parse_util.parse_decimal),
-        )
+        pass
 
     def get_decimal_list(
         self, key: _K, default: list[Decimal] | None = None, separator: str = ","
@@ -187,10 +141,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of Decimal values.
         If separator is specified and value is a string it will be splitted.
         """
-        return cast(
-            "list[Decimal]",
-            self._get_values_list(key, default, separator, parse_util.parse_decimal),
-        )
+        pass
 
     def get_dict(
         self, key: _K, default: Mapping[str, Any] | None = None
@@ -199,10 +150,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as dict.
         If value is a json string it will be automatically decoded.
         """
-        return cast(
-            "dict[_K, Any]",
-            self._get_value(key, default or {}, None, parse_util.parse_dict),
-        )
+        pass
 
     def get_email(
         self,
@@ -216,16 +164,7 @@ class ParseDict(BaseDict[_K, _V]):
         If value is blacklisted it will be automatically ignored.
         If check_blacklist is False, it will be not ignored even if blacklisted.
         """
-        return cast(
-            "str",
-            self._get_value(
-                key,
-                default,
-                choices,
-                parse_util.parse_email,
-                {"check_blacklist": check_blacklist},
-            ),
-        )
+        pass
 
     def get_float(
         self, key: _K, default: float = 0.0, choices: Sequence[_V] | None = None
@@ -234,10 +173,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as float.
         If choices and value is in choices return value otherwise default.
         """
-        return cast(
-            "float",
-            self._get_value(key, default, choices, parse_util.parse_float),
-        )
+        pass
 
     def get_float_list(
         self, key: _K, default: list[float] | None = None, separator: str = ","
@@ -246,7 +182,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of float values.
         If separator is specified and value is a string it will be splitted.
         """
-        return self._get_values_list(key, default, separator, parse_util.parse_float)
+        pass
 
     def get_int(
         self, key: _K, default: int = 0, choices: Sequence[int] | None = None
@@ -255,7 +191,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as int.
         If choices and value is in choices return value otherwise default.
         """
-        return cast("int", self._get_value(key, default, choices, parse_util.parse_int))
+        pass
 
     def get_int_list(
         self, key: _K, default: list[int] | None = None, separator: str = ","
@@ -264,10 +200,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of int values.
         If separator is specified and value is a string it will be splitted.
         """
-        return cast(
-            "list[int]",
-            self._get_values_list(key, default, separator, parse_util.parse_int),
-        )
+        pass
 
     def get_list(
         self,
@@ -279,16 +212,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list.
         If separator is specified and value is a string it will be splitted.
         """
-        return cast(
-            "list[Any]",
-            self._get_value(
-                key,
-                default or [],
-                None,
-                parse_util.parse_list,
-                {"separator": separator},
-            ),
-        )
+        pass
 
     def get_list_item(
         self, key: _K, index: int = 0, default: Any = None, separator: str = ","
@@ -297,15 +221,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get list by key or keypath and return value at the specified index.
         If separator is specified and list value is a string it will be splitted.
         """
-        values = self.get_list(key, None, separator)
-        if values:
-            try:
-                value = values[index]
-                return value
-            except IndexError:
-                return default
-        else:
-            return default
+        pass
 
     def get_phonenumber(
         self,
@@ -319,16 +235,7 @@ class ParseDict(BaseDict[_K, _V]):
         If country code is specified (alpha 2 code),
         it will be used to parse phone number correctly.
         """
-        return cast(
-            "dict[str, str]",
-            self._get_value(
-                key,
-                default or {},
-                None,
-                parse_util.parse_phonenumber,
-                {"country_code": country_code},
-            ),
-        )
+        pass
 
     def get_slug(
         self, key: _K, default: str = "", choices: Sequence[str] | None = None
@@ -337,9 +244,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as slug.
         If choices and value is in choices return value otherwise default.
         """
-        return cast(
-            "str", self._get_value(key, default, choices, parse_util.parse_slug)
-        )
+        pass
 
     def get_slug_list(
         self, key: _K, default: list[str] | None = None, separator: str = ","
@@ -348,7 +253,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of slug values.
         If separator is specified and value is a string it will be splitted.
         """
-        return self._get_values_list(key, default, separator, parse_util.parse_slug)
+        pass
 
     def get_str(
         self, key: _K, default: str = "", choices: Sequence[str] | None = None
@@ -358,7 +263,7 @@ class ParseDict(BaseDict[_K, _V]):
         Encoding issues will be automatically fixed.
         If choices and value is in choices return value otherwise default.
         """
-        return cast("str", self._get_value(key, default, choices, parse_util.parse_str))
+        pass
 
     def get_str_list(
         self, key: _K, default: list[str] | None = None, separator: str = ","
@@ -367,7 +272,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of str values.
         If separator is specified and value is a string it will be splitted.
         """
-        return self._get_values_list(key, default, separator, parse_util.parse_str)
+        pass
 
     def get_uuid(
         self, key: _K, default: str = "", choices: Sequence[str] | None = None
@@ -376,9 +281,7 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as valid uuid.
         If choices and value is in choices return value otherwise default.
         """
-        return cast(
-            "str", self._get_value(key, default, choices, parse_util.parse_uuid)
-        )
+        pass
 
     def get_uuid_list(
         self, key: _K, default: list[str] | None = None, separator: str = ","
@@ -387,4 +290,4 @@ class ParseDict(BaseDict[_K, _V]):
         Get value by key or keypath trying to return it as list of valid uuid values.
         If separator is specified and value is a string it will be splitted.
         """
-        return self._get_values_list(key, default, separator, parse_util.parse_uuid)
+        pass

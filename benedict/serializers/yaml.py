@@ -38,12 +38,7 @@ class YAMLSerializer(AbstractSerializer[str, Any]):
         self._json_serializer = JSONSerializer()
 
     def decode(self, s: str, **kwargs: Any) -> Any:
-        require_yaml(installed=yaml_installed)
-        data = yaml.safe_load(s, **kwargs)
-        return data
+        pass
 
     def encode(self, d: Any, **kwargs: Any) -> str:
-        require_yaml(installed=yaml_installed)
-        d = self._json_serializer.decode(self._json_serializer.encode(d))
-        data = yaml.dump(d, **kwargs)
-        return cast("str", data)
+        pass

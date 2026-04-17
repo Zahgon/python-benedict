@@ -24,10 +24,7 @@ class KeylistDict(BaseDict[list[str | int] | tuple[str | int, ...] | _K, _V]):
         return super().__contains__(key)
 
     def _contains_bystreys(self, keys: Sequence[_K]) -> bool:
-        parent, _, _ = keylist_util.get_item(self, keys)
-        if type_util.is_dict_or_list_or_tuple(parent):
-            return True
-        return False
+        pass
 
     def __delitem__(self, key: _K | list[Any] | tuple[str | int, ...]) -> None:
         if type_util.is_list(key):
@@ -36,14 +33,7 @@ class KeylistDict(BaseDict[list[str | int] | tuple[str | int, ...] | _K, _V]):
         super().__delitem__(key)
 
     def _delitem_bystreys(self, keys: Any) -> None:
-        parent, key, _ = keylist_util.get_item(self, keys)
-        if type_util.is_dict_or_list(parent):
-            del parent[key]
-            return
-        elif type_util.is_tuple(parent):
-            # raise the standard TypeError
-            del parent[key]  # type: ignore[unreachable]
-        raise KeyError(f"Invalid keys: {keys!r}")
+        pass
 
     def __getitem__(self, key: list[str | int] | _K) -> _V:  # type: ignore[override]
         if type_util.is_list(key):
@@ -51,10 +41,7 @@ class KeylistDict(BaseDict[list[str | int] | tuple[str | int, ...] | _K, _V]):
         return super().__getitem__(key)
 
     def _getitem_bystreys(self, keys: Any) -> Any:
-        parent, key, _ = keylist_util.get_item(self, keys)
-        if type_util.is_dict_or_list_or_tuple(parent):
-            return parent[key]
-        raise KeyError(f"Invalid keys: {keys!r}")
+        pass
 
     def __setitem__(
         self, key: list[str | int] | tuple[str | int, ...] | _K, value: _V
@@ -65,52 +52,30 @@ class KeylistDict(BaseDict[list[str | int] | tuple[str | int, ...] | _K, _V]):
         super().__setitem__(key, value)
 
     def _setitem_bystreys(self, keys: Any, value: _V) -> None:
-        keylist_util.set_item(self, keys, value)
+        pass
 
     def get(  # type: ignore[override]
         self,
         key: list[str | int] | tuple[str | int, ...] | _K,
         default: _V | None = None,
     ) -> _V | None:
-        if type_util.is_list(key):
-            return cast("_V | None", self._get_bystreys(key, default))
-        return super().get(key, default)
+        pass
 
     def _get_bystreys(self, keys: Any, default: _T | _V | None = None) -> Any:
-        parent, key, _ = keylist_util.get_item(self, keys)
-        if type_util.is_dict(parent):
-            return parent.get(key, default)
-        elif type_util.is_list_or_tuple(parent):
-            return parent[key]  # type: ignore[unreachable]
-        return default
+        pass
 
     def pop(self, key: _K | list[str], *args: Any) -> Any:  # type: ignore[override]
-        if type_util.is_list(key):
-            return self._pop_bystreys(key, *args)
-        return super().pop(key, *args)
+        pass
 
     def _pop_bystreys(self, keys: Sequence[Any], *args: Any) -> Any:
-        parent, key, _ = keylist_util.get_item(self, keys)
-        if type_util.is_dict(parent):
-            return parent.pop(key, *args)
-        elif type_util.is_list(parent):
-            return parent.pop(key)  # type: ignore[unreachable]
-        elif type_util.is_tuple(parent):
-            # raise the standard TypeError
-            del parent[key]  # type: ignore[unreachable]
-        if args:
-            return args[0]
-        raise KeyError(f"Invalid keys: {keys!r}")
+        pass
 
     def set(self, key: _K, value: _V) -> None:
-        self[key] = value
+        pass
 
     def setdefault(  # type: ignore[override]
         self,
         key: list[str | int] | tuple[str | int, ...] | _K,
         default: _V | None = None,
     ) -> _V | None:
-        if key not in self:
-            self[key] = default  # type: ignore[assignment]
-            return default
-        return self[key]  # type: ignore[index]
+        pass

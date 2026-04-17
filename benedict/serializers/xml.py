@@ -27,12 +27,7 @@ class XMLSerializer(AbstractSerializer[str, dict[str, Any]]):
         )
 
     def decode(self, s: str, **kwargs: Any) -> dict[str, Any]:
-        require_xml(installed=xml_installed)
-        kwargs.setdefault("dict_constructor", dict)
-        data = xmltodict.parse(s, **kwargs)
-        return data
+        pass
 
     def encode(self, d: dict[str, Any], **kwargs: Any) -> str:
-        require_xml(installed=xml_installed)
-        data = xmltodict.unparse(d, **kwargs)
-        return cast("str", data)
+        pass

@@ -24,14 +24,7 @@ class BaseDict(dict[_K, _V]):
 
     @classmethod
     def _get_dict_or_value(cls, value: Any) -> Any:
-        value = value.dict() if isinstance(value, cls) else value
-        if isinstance(value, MutableMapping):
-            for key in value.keys():
-                key_val = value[key]
-                if isinstance(key_val, cls):
-                    key_val = cls._get_dict_or_value(value[key])
-                    value[key] = key_val
-        return value
+        pass
 
     def __new__(cls, *args: Any, **kwargs: Any) -> Self:
         obj = super().__new__(cls)
@@ -137,52 +130,32 @@ class BaseDict(dict[_K, _V]):
         return super().__str__()
 
     def _check_frozen(self) -> None:
-        if self._frozen:
-            raise TypeError(
-                f"{self.__class__.__name__!r} object is frozen and cannot be modified."
-            )
+        pass
 
     @property
     def frozen(self) -> bool:
-        return self._frozen
+        pass
 
     def freeze(self) -> Self:
-        object.__setattr__(self, "_frozen", True)
-        return self
+        pass
 
     def unfreeze(self) -> Self:
-        object.__setattr__(self, "_frozen", False)
-        return self
+        pass
 
     def clear(self) -> None:
-        self._check_frozen()
-        if self._dict is not None:
-            self._dict.clear()
-            return
-        super().clear()
+        pass
 
     def copy(self) -> Self:
-        obj = self.__class__()
-        for key, value in self.items():
-            obj[key] = value
-        if self._frozen:
-            obj.freeze()
-        return obj
+        pass
 
     def dict(self) -> Self:
-        if self._dict is not None:
-            return cast("Self", self._dict)
-        return self
+        pass
 
     def get(self, key: _K, default: _V | None = None) -> _V | None:  # type: ignore[override]
-        if self._dict is not None:
-            return self._dict.get(key, default)
-        return super().get(key, default)
+        pass
 
     def items(self) -> ItemsView[_K, _V]:  # type: ignore[override]
-        if self._dict is not None:
-            return self._dict.items()
-        return super().items()
+        pass
 
     def keys(self) -> KeysView[_K]:  # type: ignore[override]
         if self._dict is not None:
@@ -190,28 +163,13 @@ class BaseDict(dict[_K, _V]):
         return super().keys()
 
     def pop(self, key: _K, *args: Any) -> _V:
-        self._check_frozen()
-        if self._dict is not None:
-            return self._dict.pop(key, *args)  # type: ignore[no-any-return]
-        return super().pop(key, *args)  # type: ignore[no-any-return]
+        pass
 
     def setdefault(self, key: _K, default: _V | None = None) -> _V:
-        self._check_frozen()
-        default = self._get_dict_or_value(default)
-        assert default is not None
-        if self._dict is not None:
-            return self._dict.setdefault(key, default)
-        return super().setdefault(key, default)
+        pass
 
     def update(self, other: Any) -> None:
-        self._check_frozen()
-        other = self._get_dict_or_value(other)
-        if self._dict is not None:
-            self._dict.update(other)
-            return
-        super().update(other)
+        pass
 
     def values(self) -> ValuesView[_V]:  # type: ignore[override]
-        if self._dict is not None:
-            return self._dict.values()
-        return super().values()
+        pass

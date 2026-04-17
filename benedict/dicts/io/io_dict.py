@@ -33,38 +33,15 @@ class IODict(BaseDict[_K, _V]):
 
     @staticmethod
     def _decode_init(s: str | Path, **kwargs: Any) -> dict[str, Any]:
-        autodetected_format = io_util.autodetect_format(s)
-        default_format = autodetected_format or "json"
-        format = kwargs.pop("format", default_format).lower()
-        # decode data-string and initialize with dict data.
-        return IODict._decode(s, format, **kwargs)
+        pass
 
     @staticmethod
     def _decode(s: str | Path, format: str, **kwargs: Any) -> dict[str, Any]:
-        data = None
-        try:
-            data = io_util.decode(s, format, **kwargs)
-        except ExtrasRequireModuleNotFoundError as e:
-            raise e
-        except Exception as error:
-            error_traceback = traceback.format_exc()
-            raise ValueError(
-                f"{error_traceback}\n"
-                f"Unexpected error / Invalid data or url or filepath argument: {s}\n{error}"
-            ) from None
-        # if possible return data as dict, otherwise raise exception
-        if type_util.is_dict(data):
-            return data
-        elif type_util.is_list(data):
-            # force list to dict
-            return {"values": data}
-        else:
-            raise ValueError(f"Invalid data type: {type(data)}, expected dict or list.")
+        pass
 
     @staticmethod
     def _encode(d: Any, format: str, **kwargs: Any) -> Any:
-        s = io_util.encode(d, format, **kwargs)
-        return s
+        pass
 
     @classmethod
     def from_base64(
@@ -76,9 +53,7 @@ class IODict(BaseDict[_K, _V]):
         Decoder specific options can be passed using kwargs.
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        kwargs["subformat"] = subformat
-        kwargs["encoding"] = encoding
-        return cls(s, format="base64", **kwargs)
+        pass
 
     @classmethod
     def from_cli(cls, s: str, **kwargs: Any) -> Self:
@@ -88,7 +63,7 @@ class IODict(BaseDict[_K, _V]):
         https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="cli", **kwargs)
+        pass
 
     @classmethod
     def from_csv(
@@ -100,9 +75,7 @@ class IODict(BaseDict[_K, _V]):
         https://docs.python.org/3/library/csv.html
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        kwargs["columns"] = columns
-        kwargs["columns_row"] = columns_row
-        return cls(s, format="csv", **kwargs)
+        pass
 
     @classmethod
     def from_html(cls, s: str, **kwargs: Any) -> Self:
@@ -112,7 +85,7 @@ class IODict(BaseDict[_K, _V]):
         https://beautiful-soup-4.readthedocs.io/
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="html", **kwargs)
+        pass
 
     @classmethod
     def from_ini(cls, s: str, **kwargs: Any) -> Self:
@@ -122,7 +95,7 @@ class IODict(BaseDict[_K, _V]):
         https://docs.python.org/3/library/configparser.html
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="ini", **kwargs)
+        pass
 
     @classmethod
     def from_json(cls, s: str, **kwargs: Any) -> Self:
@@ -132,7 +105,7 @@ class IODict(BaseDict[_K, _V]):
         https://docs.python.org/3/library/json.html
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="json", **kwargs)
+        pass
 
     @classmethod
     def from_pickle(cls, s: str, **kwargs: Any) -> Self:
@@ -142,7 +115,7 @@ class IODict(BaseDict[_K, _V]):
         https://docs.python.org/3/library/pickle.html
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="pickle", **kwargs)
+        pass
 
     @classmethod
     def from_plist(cls, s: str, **kwargs: Any) -> Self:
@@ -152,7 +125,7 @@ class IODict(BaseDict[_K, _V]):
         https://docs.python.org/3/library/plistlib.html
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="plist", **kwargs)
+        pass
 
     @classmethod
     def from_query_string(cls, s: str, **kwargs: Any) -> Self:
@@ -160,7 +133,7 @@ class IODict(BaseDict[_K, _V]):
         Load and decode query-string from url, filepath or data-string.
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="query_string", **kwargs)
+        pass
 
     @classmethod
     def from_toml(cls, s: str, **kwargs: Any) -> Self:
@@ -170,7 +143,7 @@ class IODict(BaseDict[_K, _V]):
         https://pypi.org/project/toml/
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="toml", **kwargs)
+        pass
 
     @classmethod
     def from_xls(
@@ -188,10 +161,7 @@ class IODict(BaseDict[_K, _V]):
         - https://pypi.org/project/xlrd/ (for .xls files)
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        kwargs["sheet"] = sheet
-        kwargs["columns"] = columns
-        kwargs["columns_row"] = columns_row
-        return cls(s, format="xls", **kwargs)
+        pass
 
     @classmethod
     def from_xml(cls, s: str, **kwargs: Any) -> Self:
@@ -201,7 +171,7 @@ class IODict(BaseDict[_K, _V]):
         https://github.com/martinblech/xmltodict
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="xml", **kwargs)
+        pass
 
     @classmethod
     def from_yaml(cls, s: str, **kwargs: Any) -> Self:
@@ -211,7 +181,7 @@ class IODict(BaseDict[_K, _V]):
         https://pyyaml.org/wiki/PyYAMLDocumentation
         Return a new dict instance. A ValueError is raised in case of failure.
         """
-        return cls(s, format="yaml", **kwargs)
+        pass
 
     def to_base64(
         self, subformat: str = "json", encoding: str = "utf-8", **kwargs: Any
@@ -223,9 +193,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        kwargs["subformat"] = subformat
-        kwargs["encoding"] = encoding
-        return cast("str", self._encode(self.dict(), "base64", **kwargs))
+        pass
 
     def to_cli(self, **kwargs: Any) -> NoReturn:
         raise NotImplementedError
@@ -244,9 +212,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        kwargs["columns"] = columns
-        kwargs["columns_row"] = columns_row
-        return cast("str", self._encode(self.dict()[key], "csv", **kwargs))  # type: ignore[index]
+        pass
 
     def to_html(self, **kwargs: Any) -> NoReturn:
         raise NotImplementedError
@@ -259,7 +225,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "ini", **kwargs))
+        pass
 
     def to_json(self, **kwargs: Any) -> str:
         """
@@ -269,7 +235,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "json", **kwargs))
+        pass
 
     def to_pickle(self, **kwargs: Any) -> str:
         """
@@ -280,7 +246,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "pickle", **kwargs))
+        pass
 
     def to_plist(self, **kwargs: Any) -> str:
         """
@@ -290,7 +256,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "plist", **kwargs))
+        pass
 
     def to_query_string(self, **kwargs: Any) -> str:
         """
@@ -298,7 +264,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "query_string", **kwargs))
+        pass
 
     def to_toml(self, **kwargs: Any) -> str:
         """
@@ -308,7 +274,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "toml", **kwargs))
+        pass
 
     def to_xml(self, **kwargs: Any) -> str:
         """
@@ -318,7 +284,7 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "xml", **kwargs))
+        pass
 
     def to_xls(
         self,
@@ -352,4 +318,4 @@ class IODict(BaseDict[_K, _V]):
         Return the encoded string and optionally save it at 'filepath'.
         A ValueError is raised in case of failure.
         """
-        return cast("str", self._encode(self.dict(), "yaml", **kwargs))
+        pass

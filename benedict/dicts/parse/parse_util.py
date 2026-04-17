@@ -126,219 +126,110 @@ def _parse_with(  # type: ignore[misc]
     parser: ParseWithParser,
     **kwargs: Any,
 ) -> ParseWithInputOutput:
-    if val is None:
-        return None
-    if callable(type_checker) and type_checker(val):
-        return val
-    s = str(val)
-    if not len(s):
-        return None
-    return parser(s, **kwargs)
+    pass
 
 
 def _parse_bool(val: str) -> bool | None:
-    val = val.lower()
-    if val in ["1", "true", "yes", "ok", "on"]:
-        return True
-    elif val in ["0", "false", "no", "ko", "off"]:
-        return False
-    return None
+    pass
 
 
 def parse_bool(val: Any) -> bool | None:
-    return _parse_with(val, type_util.is_bool, _parse_bool)
+    pass
 
 
 def parse_date(val: str | datetime, format: str | None = None) -> date | None:
-    v = parse_datetime(val, format)
-    if v:
-        return v.date()
-    return None
+    pass
 
 
 def _parse_datetime_with_format(val: str, format: str | None) -> datetime | None:
-    try:
-        return datetime.strptime(val, format or "")
-    except Exception:
-        return None
+    pass
 
 
 def _parse_datetime_without_format(val: str) -> datetime | None:
-    try:
-        return date_parser.parse(val)
-    except Exception:
-        return _parse_datetime_from_timestamp(val)
+    pass
 
 
 def _parse_datetime_from_timestamp(val: str | int | float) -> datetime | None:
-    try:
-        return datetime.fromtimestamp(float(val))
-    except Exception:
-        return None
+    pass
 
 
 def parse_datetime(val: str | datetime, format: str | None = None) -> datetime | None:
-    require_parse(installed=parse_installed)
-    if type_util.is_datetime(val):
-        return val
-    s = str(val)
-    if format:
-        return _parse_datetime_with_format(s, format)
-    else:
-        return _parse_datetime_without_format(s)
+    pass
 
 
 def _parse_decimal(val: str) -> Decimal | None:
-    try:
-        return Decimal(val)
-    except (ValueError, DecimalException):
-        return None
+    pass
 
 
 def parse_decimal(val: str) -> Decimal | None:
-    return _parse_with(val, type_util.is_decimal, _parse_decimal)
+    pass
 
 
 def _parse_dict(val: str) -> dict[Any, Any] | None:
-    serializer = JSONSerializer()
-    try:
-        d = serializer.decode(val)
-        if type_util.is_dict(d):
-            return d
-        return None
-    except Exception:
-        return None
+    pass
 
 
 def parse_dict(val: str | dict[str, Any]) -> dict[Any, Any] | None:
-    return _parse_with(val, type_util.is_dict, _parse_dict)
+    pass
 
 
 def _parse_float(val: str) -> float | None:
-    try:
-        return float(val)
-    except ValueError:
-        return None
+    pass
 
 
 def parse_float(val: str) -> float | None:
-    return _parse_with(val, type_util.is_float, _parse_float)
+    pass
 
 
 def _parse_email(val: str, check_blacklist: bool = True) -> str | None:
-    val = val.lower()
-    if check_blacklist:
-        if not MailChecker.is_valid(val):
-            return None
-    else:
-        if not MailChecker.is_valid_email_format(val):
-            return None
-    return val
+    pass
 
 
 def parse_email(val: str, check_blacklist: bool = True) -> str | None:
-    require_parse(installed=parse_installed)
-    return _parse_with(val, None, _parse_email, check_blacklist=check_blacklist)
+    pass
 
 
 def _parse_int(val: str) -> int | None:
-    try:
-        return int(val)
-    except ValueError:
-        return None
+    pass
 
 
 def parse_int(val: int | str) -> int | None:
-    return _parse_with(val, type_util.is_integer, _parse_int)
+    pass
 
 
 def _parse_list(val: str, separator: str | None = None) -> list[Any] | None:
-    if (
-        val.startswith("{")
-        and val.endswith("}")
-        or val.startswith("[")
-        and val.endswith("]")
-    ):
-        try:
-            serializer = JSONSerializer()
-            ls: list[Any] | None = serializer.decode(val)
-            if type_util.is_list(ls):
-                return ls
-            return None
-        except Exception:
-            pass
-    if separator:
-        ls = list(val.split(separator))
-        return ls
-    return None
+    pass
 
 
 def parse_list(
     val: str | tuple[Any, ...] | list[Any], separator: str | None = None
 ) -> list[Any] | None:
-    v = _parse_with(val, type_util.is_list_or_tuple, _parse_list, separator=separator)
-    if type_util.is_list_or_tuple(v):
-        return list(v)
-    return v  # type: ignore[return-value]
+    pass
 
 
 def _parse_phonenumber(
     val: str, country_code: str | None = None
 ) -> dict[str, str] | None:
-    try:
-        phone_obj = phonenumbers.parse(val, country_code)
-        if phonenumbers.is_valid_number(phone_obj):
-            return {
-                "e164": phonenumbers.format_number(phone_obj, PhoneNumberFormat.E164),
-                "international": phonenumbers.format_number(
-                    phone_obj, PhoneNumberFormat.INTERNATIONAL
-                ),
-                "national": phonenumbers.format_number(
-                    phone_obj, PhoneNumberFormat.NATIONAL
-                ),
-            }
-        return None
-    except phonenumberutil.NumberParseException:
-        return None
+    pass
 
 
 def parse_phonenumber(
     val: str, country_code: str | None = None
 ) -> dict[str, str] | None:
-    require_parse(installed=parse_installed)
-    s = parse_str(val)
-    if not s:
-        return None
-    phone_raw = re.sub(r"[^0-9\+]", " ", s)
-    phone_raw = phone_raw.strip()
-    if phone_raw.startswith("00"):
-        phone_raw = "+" + phone_raw[2:]
-    if country_code and len(country_code) >= 2:
-        country_code = country_code[0:2].upper()
-    return _parse_with(phone_raw, None, _parse_phonenumber, country_code=country_code)
+    pass
 
 
 def _parse_slug(val: str) -> str:
-    result: str = slugify(val)
-    return result
+    pass
 
 
 def parse_slug(val: Any) -> str:
-    s = parse_str(val)
-    return _parse_slug(s)
+    pass
 
 
 def parse_str(val: Any) -> str:
-    require_parse(installed=parse_installed)
-    if type_util.is_string(val):
-        val = ftfy.fix_text(val)
-    else:
-        val = str(val)
-    val = val.strip()
-    val = " ".join(val.split())
-    return cast("str", val)
+    pass
 
 
 def parse_uuid(val: str) -> str | None:
-    s = parse_str(val)
-    return s if type_util.is_uuid(s) else None
+    pass

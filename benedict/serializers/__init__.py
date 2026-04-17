@@ -116,12 +116,7 @@ _SERIALIZERS_EXTENSIONS = [
 
 
 def get_format_by_path(path: Any) -> str | None:
-    path = str(path)
-    path = path.lower()
-    for extension in _SERIALIZERS_EXTENSIONS:
-        if path.endswith(extension):
-            return extension[1:]
-    return None
+    pass
 
 
 @overload
@@ -188,7 +183,4 @@ def get_serializer_by_format(
     | XMLSerializer
     | AbstractSerializer[Any, Any]
 ):
-    format_key = cast("FormatExtension", format.lower().strip())
-    format_key = cast("FormatExtension", re.sub(r"[\s\-\_]*", "", format_key))
-    serializer = _SERIALIZERS_BY_EXTENSION[format_key]
-    return serializer
+    pass

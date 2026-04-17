@@ -24,4 +24,4 @@ class AbstractSerializer(Generic[_DT, _ET]):
         raise NotImplementedError()
 
     def extensions(self) -> list[Any]:
-        return self._extensions.copy()
+        pass

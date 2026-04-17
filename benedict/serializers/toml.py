@@ -32,14 +32,7 @@ class TOMLSerializer(AbstractSerializer[str, Any]):
         )
 
     def decode(self, s: str, **kwargs: Any) -> Any:
-        if tomllib_available:
-            data = tomllib.loads(s, **kwargs)
-        else:
-            require_toml(installed=toml_installed)
-            data = toml.loads(s, **kwargs)
-        return data
+        pass
 
     def encode(self, d: Any, **kwargs: Any) -> str:
-        require_toml(installed=toml_installed)
-        data = toml.dumps(dict(d), **kwargs)
-        return data
+        pass

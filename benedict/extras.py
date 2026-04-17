@@ -12,33 +12,32 @@ __all__ = [
 
 
 def _require_optional_dependencies(*, target: str, installed: bool) -> None:
-    if not installed:
-        raise ExtrasRequireModuleNotFoundError(target=target)
+    pass
 
 
 def require_html(*, installed: bool) -> None:
-    _require_optional_dependencies(target="html", installed=installed)
+    pass
 
 
 def require_parse(*, installed: bool) -> None:
-    _require_optional_dependencies(target="parse", installed=installed)
+    pass
 
 
 def require_s3(*, installed: bool) -> None:
-    _require_optional_dependencies(target="s3", installed=installed)
+    pass
 
 
 def require_toml(*, installed: bool) -> None:
-    _require_optional_dependencies(target="toml", installed=installed)
+    pass
 
 
 def require_xls(*, installed: bool) -> None:
-    _require_optional_dependencies(target="xls", installed=installed)
+    pass
 
 
 def require_xml(*, installed: bool) -> None:
-    _require_optional_dependencies(target="xml", installed=installed)
+    pass
 
 
 def require_yaml(*, installed: bool) -> None:
-    _require_optional_dependencies(target="yaml", installed=installed)
+    pass
